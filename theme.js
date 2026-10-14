@@ -77,6 +77,10 @@ const emptyEl = document.getElementById("empty");
 
 const TYPES = { EM: "Electro Mechanical", SS: "Solid State", PM: "Pure Mechanical" };
 
+function typeName(type) {
+  return TYPES[type] ? vpin.t(`theme.type.${type.toLowerCase()}`, TYPES[type]) : type;
+}
+
 function drawSelection(list) {
   const empty = list.length === 0;
   emptyEl.hidden = !empty;
@@ -99,7 +103,7 @@ function drawTable(entry, index) {
 
   authorsEl.textContent = table.authors.join(", ");
   authorsEl.hidden = table.authors.length === 0;
-  metaEl.textContent = [game.year, game.manufacturer, TYPES[game.type] || game.type]
+  metaEl.textContent = [game.year, game.manufacturer, typeName(game.type)]
     .filter(Boolean).join(" / ");
 
   collectionArtEl.hidden = true;
@@ -126,7 +130,9 @@ function drawCollection(row) {
   previewEl.replaceChildren();       // a hidden video keeps playing
   nameEl.textContent = row.label;
   const count = row.table_count;
-  metaEl.textContent = Number.isFinite(count) ? `${count} ${count === 1 ? "Table" : "Tables"}` : "";
+  metaEl.textContent = Number.isFinite(count)
+    ? vpin.t("theme.tables", { one: "{count} Table", other: "{count} Tables" }, { count })
+    : "";
 
   const art = row.image_url || (row.game_wheel_urls || [])[0] || "";
   collectionArtEl.hidden = !art;
