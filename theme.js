@@ -125,7 +125,8 @@ function drawTable(entry, index) {
 function drawCollection(row) {
   previewEl.replaceChildren();       // a hidden video keeps playing
   nameEl.textContent = row.label;
-  metaEl.textContent = `${row.table_count} ${row.table_count === 1 ? "Table" : "Tables"}`;
+  const count = row.table_count;
+  metaEl.textContent = Number.isFinite(count) ? `${count} ${count === 1 ? "Table" : "Tables"}` : "";
 
   const art = row.image_url || (row.game_wheel_urls || [])[0] || "";
   collectionArtEl.hidden = !art;
