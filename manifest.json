@@ -5,7 +5,7 @@
   "description": "A neon card that slides up for each table, over its backglass.",
   "preview_image": "preview.png",
   "type": "both",
-  "change_log": "Rebuilt for VPinFE 3.0: core now handles input, audio, preloading, layout, the loading indicator, attract mode and the backglass and score view pages, so the theme is one playfield page. Slider Video is part of Slider now: turn on Play the playfield video to see the video in the preview.",
+  "change_log": "Rebuilt for VPinFE 3.0.\n\nCore now handles input, audio, preloading, layout, the loading indicator, attract mode and the backglass and score view pages, so the theme is one playfield page.\n\nSlider Video is part of Slider now. The preview plays the table's video, or shows its picture, as Playfield Media Priority in VPinFE's settings asks for. That setting is Video unless it was changed, so Slider plays video out of the box. Set it to Image to keep the picture.\n\nThe Play the playfield video option is gone. Slider has no settings of its own now.",
   "min_vpinfe": "3.0",
   "windows": ["playfield"]
 }

@@ -1,7 +1,7 @@
 // Slider - a neon card that slides up for each table, over that table's backglass.
 //
-// This file does four things, in this order: read the options, draw the backglass, draw
-// the card, and hand every message to core. Input, audio, preloading, layout, the loading
+// This file does three things, in this order: draw the backglass, draw the card, and hand
+// every message to core. Input, audio, preloading, layout, the loading
 // indicator, attract mode and the backglass and score view pages are core's.
 
 const vpin = new VPinFECore();
@@ -24,16 +24,7 @@ async function start() {
   document.body.dataset.ready = "true";
 }
 
-// --- 1. Options ---------------------------------------------------------------------
-// options.json declares them and carries their defaults; core merges in what the person
-// chose.
-
-function option(key, fallback) {
-  const value = vpin.themeConfig ? vpin.themeConfig[key] : undefined;
-  return value === undefined ? fallback : value;
-}
-
-// --- 2. The backglass ---------------------------------------------------------------
+// --- 1. The backglass ---------------------------------------------------------------
 // Two pictures stacked. The new table's backglass is loaded into the one at the back,
 // then faded in over the other.
 
@@ -62,7 +53,7 @@ function drawBackdrop(url) {
   next.src = url;
 }
 
-// --- 3. The card --------------------------------------------------------------------
+// --- 2. The card --------------------------------------------------------------------
 // Everything about the selected table is on its entry. A collection in the picker is a
 // row with a name, a count and pictures.
 
@@ -140,19 +131,19 @@ function drawCollection(row) {
   drawBackdrop("");
 }
 
+// The playfield video or picture, as the person's Playfield Media Priority says; core falls
+// back to the other when a table has only one, and to its own FSS picture for the playfield.
 function drawPreview(entry, index) {
-  const video = option("playfieldVideo", false) && entry.media.includes("playfield_video");
-  // getImageURL has no FSS fallback: a table with only an FSS picture would get the
-  // placeholder.
-  const still = ["playfield", "playfield_fss"].find((kind) => entry.media.includes(kind));
-  if (!video && !still) {
+  const art = vpin.getMedia(index, "playfield");
+  if (art.kind === "missing") {
     previewEl.replaceChildren();
     return;
   }
 
+  const video = art.kind === "video";
   const node = document.createElement(video ? "video" : "img");
   node.className = "art-media";
-  node.src = video ? vpin.getVideoURL(index, "playfield") : vpin.getImageURL(index, still);
+  node.src = art.url;
   if (video) Object.assign(node, { autoplay: true, loop: true, muted: true, playsInline: true });
   else node.alt = "";
 
@@ -194,7 +185,7 @@ function slideUp() {
   );
 }
 
-// --- 4. Messages --------------------------------------------------------------------
+// --- 3. Messages --------------------------------------------------------------------
 // Core needs to see every message first: it keeps the selection, the audio and the
 // loading indicator in step with them. After that the theme draws.
 
