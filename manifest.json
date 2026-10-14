@@ -1,10 +1,11 @@
 {
   "name": "Slider",
-  "version": "1.1",
+  "version": "2.0.0",
   "author": "superhac",
-  "description": "A slider theme",
+  "description": "A neon card that slides up for each table, over its backglass.",
   "preview_image": "preview.png",
-  "supported_screens": 3,
-  "type": "desktop",
-  "change_log": "what changed in this version?"
+  "type": "both",
+  "change_log": "Rebuilt for VPinFE 3.0: core now handles input, audio, preloading, layout, the loading indicator, attract mode and the backglass and score view pages, so the theme is one playfield page. Slider Video is part of Slider now: turn on Play the playfield video to see the video in the preview.",
+  "min_vpinfe": "3.0",
+  "windows": ["playfield"]
 }

@@ -1,0 +1,13 @@
+{
+  "title": "Slider Options",
+  "description": "How Slider draws a table's preview.",
+  "options": [
+    {
+      "key": "playfieldVideo",
+      "name": "Play the playfield video",
+      "description": "Play the table's playfield video in the preview when it has one. Without a video, or with this off, the preview is the playfield picture.",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

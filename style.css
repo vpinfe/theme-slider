@@ -1,232 +1,277 @@
-@font-face {
-  font-family: 'PressStart2P';
-  src: url('PressStart2P-Regular.ttf') format('truetype');
+/* Slider - plain CSS, no framework. Sizes are in cqw and cqh, the stage's own width and
+   height, so the card keeps its shape when core turns the page for a sideways screen. */
+
+:root {
+  --cyan: #0ff;
+  --yellow: #ff0;
+  --pale: rgb(154, 220, 231);
 }
-html, body {
+
+html,
+body {
   margin: 0;
-  padding: 0;
   height: 100%;
   overflow: hidden;
-  font-family: 'Orbitron', sans-serif;
+  background: #000;
   color: #fff;
-  background-color: black; /* Prevent white flash during transitions */
+  font-family: "Orbitron", "Segoe UI", sans-serif;
 }
 
-#rootContainer {
+[hidden] {
+  display: none !important;
+}
+
+/* The stage fills the screen. It is styled by class, not by id: an id would outrank the
+   rules in vpinfe-style.css that give .vpinfe-upright its size, and the page would stop
+   turning on a sideways cabinet screen. */
+.stage {
   position: relative;
-  width: 100%;
-  height: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: black; /* fallback */
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  container-type: size;
+  background: #000;
 }
 
-/* Two background layers for crossfade */
-#rootContainer::before,
-#rootContainer::after {
-  content: '';
+/* --- The backglass ------------------------------------------------------------------ */
+
+.backdrop {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  transition: opacity 0.5s ease-in-out;
-  z-index: 0;
-}
-
-#rootContainer::before { opacity: 1; }
-#rootContainer::after { opacity: 0; }
-
-/* Dim overlay to keep text readable */
-#rootContainer .dimOverlay {
-  position: absolute;
-  top:0; left:0;
-  width:100%; height:100%;
-  background: rgba(0,0,0,0.6);
-  z-index:1;
-}
-
-/* Card wrapper sliding animation */
-#cardWrapper {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  inset: 0;
   width: 100%;
   height: 100%;
-
-  transform: translateY(100%);
+  object-fit: cover;
   opacity: 0;
-
-  transition: transform 0.5s ease, opacity 0.5s ease;
+  transition: opacity 0.5s ease-in-out;
 }
 
-/* Active state: slide into view */
-#cardWrapper.active {
-  transform: translateY(0);
+.backdrop.on {
   opacity: 1;
 }
 
-/* Fading state for smooth crossfade */
-#cardWrapper.fade {
-  opacity: 0;
-}
+/* --- The card ----------------------------------------------------------------------- */
 
-.table-card {
+.card {
   position: relative;
-  z-index: 1;
-  width: 60vw;
-  height: 60vh;
-  background: rgba(20, 20, 20, 0.85);
-  border: 0.4vw solid #0ff;
-  border-radius: 2vw;
-  box-shadow: 0 0 3vw #0ff, inset 0 0 1.5vw #0ff;
-  display: flex;
-  flex-direction: row; /* image left, text right */
-  align-items: center; /* vertical alignment */
-  justify-content: flex-start; /* align everything to left */
-  padding: 1vh 1vw 1vh 1vw;
-  overflow: hidden;
   box-sizing: border-box;
-  gap: 1vw;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.table-card.active {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  width: 60cqw;
+  height: 60cqh;
+  padding: 1.6cqh 1.6cqw;
+  overflow: hidden;
+  border: 0.4cqw solid var(--cyan);
+  border-radius: 2cqw;
+  background: rgba(20, 20, 20, 0.85);
+  box-shadow: 0 0 5cqw var(--yellow), inset 0 0 2cqw var(--yellow);
   transform: scale(1.05);
-  box-shadow: 0 0 5vw #ff0, inset 0 0 2vw #ff0;
 }
 
-/* Playfield image (main preview), rotated vertically but scaled to fit */
-.table-card img.preview {
-  max-height: 90%;      /* never exceed card height */
-  max-width: 40%;       /* limit horizontal size */
-  transform: rotate(90deg);
-  border-radius: 1vw;
-  flex-shrink: 0;
-  object-fit: contain;  /* show whole table */
-  box-shadow: 0 0 1vw #0ff;
-  display: block;
-}
-
-.table-card .text-container {
-  display: flex;
-  flex-direction: column;   /* stack title + meta */
-  justify-content: flex-start; /* align text to top */
-  align-items: flex-start;   /* left-align text */
-  gap: 1.0vh;
-
-  height: 100%;             /* make it fill the card height */
-}
-
-
-.table-card .text-container .table-meta {
-  display: flex;
-  flex-direction: column;   /* stack metadata spans */
-  gap: 0.8vh;
-}
-
-.table-card .text-container h2 {
-  font-size: 3vw;
-  color: #0ff; /* cyan glow color */
-  text-shadow: 0 0 1vw #0ff, 0 0 2vw #0ff; /* glow effect */
-  line-height: 1.2;
-  margin: 0;
-  padding: 0;
-}
-
-/* ----- Table Features Panel (below metadata) ----- */
-
-.tablefeat {
+/* The playfield, turned upright in a tall box. theme.js sets the turn once it has
+   measured the picture, so it never shows sideways first. */
+.preview,
+.collection-art {
+  flex: none;
   position: relative;
+  align-self: stretch;
+  width: 38%;
+  container-type: size;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: #000;
+  box-shadow: 0 0 1.6cqw var(--cyan);
+}
+
+.collection-art {
+  object-fit: contain;
+}
+
+.preview > .art-media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--slider-turn, 0deg));
+  transition: opacity 180ms ease;
+}
+
+.preview > .art-media[data-turned] {
+  opacity: 1;
+}
+
+.preview > .art-media[data-turned="true"] {
+  width: 100cqh;
+  height: 100cqw;
+}
+
+/* --- The words ---------------------------------------------------------------------- */
+
+.text {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Align to left */
-  justify-content: flex-start;
-  margin-top: 2vh;
+  align-self: stretch;
+  gap: 1.2cqh;
+  min-width: 0;
+  min-height: 0;
 }
 
-.tablefeat-container {
+/* The padding and the matching negative margin keep the glow from being cut off by the
+   line clamp's overflow. */
+h2 {
+  margin: -2cqw;
+  padding: 2cqw;
+  color: var(--cyan);
+  font-size: 3cqw;
+  line-height: 1.1;
+  text-shadow: 0 0 1cqw var(--cyan), 0 0 2cqw var(--cyan);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.authors,
+.meta {
+  margin: 0;
+}
+
+.authors {
+  color: rgb(94, 113, 114);
+  font-size: 2.2cqh;
+}
+
+.meta {
+  color: rgb(126, 182, 182);
+  font-size: 1.8cqh;
+}
+
+/* --- The feature lights ------------------------------------------------------------- */
+
+.features {
+  margin-top: 1.6cqh;
+}
+
+h3 {
+  margin: 0 0 1.6cqh;
+  color: var(--pale);
+  font-size: 2cqh;
+  font-weight: 500;
+  text-shadow: 0 0 1cqw rgb(86, 208, 212);
+}
+
+.lights {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20vh, 1fr));
-  gap: 3vh;
-  align-items: start;
-  width: 100%; /* full width of text column */
-  justify-items: start; /* left-align grid items */
+  grid-template-columns: repeat(5, auto);
+  justify-content: start;
+  gap: 1cqh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.tablefeat-section {
-  text-align: left; /* not center */
-}
-
-
-.tablefeat-section-title {
-  font-size: 2vh;
-  margin-bottom: 2vh;
-  text-shadow: 0 0 1vw rgb(86, 208, 212);
-  color: rgb(154, 220, 231);
-}
-
-.tablefeat-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 7vh);
-  grid-auto-rows: 3vh;
-  gap: 1vh;
+.lights li {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
   justify-content: center;
-}
-
-.tablefeat-light {
-  width: 7vh;
-  height: 3vh;
-  border: none;
+  min-width: 7cqh;
+  height: 3cqh;
+  padding: 0 1cqh;
   border-radius: 12px;
-  font-size: 0.5vw;
-  font-weight: bold;
-  cursor: default;
+  font-size: 1.2cqh;
+  font-weight: 700;
   text-transform: uppercase;
-  color: #111;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-  transition: all 0.2s ease;
-
-  display: flex;              /* enable flex layout */
-  align-items: center;        /* vertical centering */
-  justify-content: center;    /* horizontal centering */
+  white-space: nowrap;
 }
 
-
-/* Light ON (green) */
-.tablefeat-green {
+/* A feature the table has glows green; one it lacks is a dark red lamp. */
+.lights li.on {
   background: radial-gradient(circle at center, #6eff6e 0%, #1a661a 100%);
   box-shadow: 0 0 10px #6eff6e, 0 0 20px #3cff3c inset;
-  color: black;
+  color: #000;
 }
 
-/* Light OFF (red) */
-.tablefeat-red {
+.lights li:not(.on) {
   background: radial-gradient(circle at center, #aa2222 0%, #550000 100%);
   box-shadow: inset 0 0 6px #000, 0 0 3px #550000;
   color: #eee;
 }
 
-#fadeOverlay {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
-  background: black;
-  opacity: 0;
-  transition: opacity 0.8s ease-in-out;
-  pointer-events: none;
-  z-index: 9999;
-}
-#fadeOverlay.show {
-  opacity: 1;
+/* --- The picker --------------------------------------------------------------------- */
+
+[data-view="collections"] .preview,
+[data-view="collections"] .features,
+[data-view="collections"] .authors {
+  display: none;
 }
 
+.empty {
+  font-size: 4cqh;
+  font-weight: 700;
+  padding: 2cqh;
+  border: 2px solid #555;
+  border-radius: 1cqh;
+  background: rgba(0, 0, 0, 0.7);
+}
 
+.vpinfe-launch-spinner {
+  border-top-color: var(--cyan);
+}
 
+/* --- A tall screen ------------------------------------------------------------------ */
+
+[data-vpinfe-surface="portrait"] .card {
+  flex-direction: column;
+  width: 90cqw;
+  height: 80cqh;
+  padding: 2.4cqw;
+  gap: 2.4cqw;
+}
+
+[data-vpinfe-surface="portrait"] .preview,
+[data-vpinfe-surface="portrait"] .collection-art {
+  align-self: stretch;
+  width: auto;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+[data-vpinfe-surface="portrait"] .text {
+  align-self: stretch;
+  flex: none;
+}
+
+[data-vpinfe-surface="portrait"] h2 {
+  font-size: 5.2cqw;
+}
+
+[data-vpinfe-surface="portrait"] .authors {
+  font-size: 2.6cqw;
+}
+
+[data-vpinfe-surface="portrait"] .meta {
+  font-size: 2.2cqw;
+}
+
+[data-vpinfe-surface="portrait"] h3 {
+  font-size: 2.4cqw;
+}
+
+[data-vpinfe-surface="portrait"] .lights {
+  gap: 1.2cqw;
+}
+
+[data-vpinfe-surface="portrait"] .lights li {
+  min-width: 14cqw;
+  height: 4.4cqw;
+  padding: 0 1.4cqw;
+  font-size: 1.9cqw;
+}

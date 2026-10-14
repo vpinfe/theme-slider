@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VPinFE - Slider</title>
+  <link rel="stylesheet" href="/core/common/vpinfe-style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="/core/common/vpinfe-core.js"></script>
+</head>
+<body>
+  <!-- vpinfe-upright stays on the outermost element so core can turn the page for a sideways screen. -->
+  <main class="stage vpinfe-upright" data-view="tables">
+
+    <!-- The backglass, drawn twice so one fades into the other. theme.js fills them. -->
+    <img class="backdrop" alt="" />
+    <img class="backdrop" alt="" />
+
+    <section id="card" class="card">
+      <!-- theme.js puts the playfield picture or video in here. -->
+      <div id="preview" class="preview"></div>
+      <img id="collection-art" class="collection-art" alt="" hidden />
+
+      <div class="text">
+        <h2 id="name"></h2>
+        <p id="authors" class="authors"></p>
+        <p id="meta" class="meta"></p>
+
+        <div class="features">
+          <h3 id="features-heading"></h3>
+          <ul id="features" class="lights"></ul>
+        </div>
+      </div>
+    </section>
+
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <!-- Core mounts the main menu and the collection picker here. -->
+  <div id="overlay-root"></div>
+
+  <script src="theme.js"></script>
+</body>
+</html>
