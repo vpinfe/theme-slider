@@ -87,8 +87,19 @@ body {
   box-shadow: 0 0 1.6cqw var(--cyan);
 }
 
+/* A collection's wheel keeps its own shape and glows in that shape, not in a tall box. */
 .collection-art {
+  align-self: center;
+  container-type: normal;
+  width: auto;
+  height: auto;
+  max-width: 38%;
+  max-height: 100%;
+  overflow: visible;
   object-fit: contain;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 0 1.6cqw var(--cyan));
 }
 
 .preview > .art-media {
@@ -236,12 +247,20 @@ h3 {
   gap: 2.4cqw;
 }
 
-[data-vpinfe-surface="portrait"] .preview,
-[data-vpinfe-surface="portrait"] .collection-art {
+[data-vpinfe-surface="portrait"] .preview {
   align-self: stretch;
   width: auto;
   flex: 1 1 0;
   min-height: 0;
+}
+
+[data-vpinfe-surface="portrait"] [data-view="collections"] .card {
+  justify-content: center;
+}
+
+[data-vpinfe-surface="portrait"] .collection-art {
+  max-width: 70%;
+  max-height: 60%;
 }
 
 [data-vpinfe-surface="portrait"] .text {
