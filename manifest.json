@@ -1,6 +1,6 @@
 {
   "name": "Slider",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "superhac",
   "description": "A neon card that slides up for each table, over its backglass.",
   "layouts": {"desktop": "preview.png", "cab": "preview-cabinet.png"},
